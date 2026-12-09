@@ -4,12 +4,44 @@ import { Bits, BitEncoder, Cursor, CueError, Encoder, code, hash, natural } from
 const magic = Buffer.from('LQSC');
 export const MAX_SCORE = 192 * 1024;
 export const MAX_TICK = 120_000;
+export const MAX_RATE = 1_000_000;
+export const MAX_INSTANT = 1_000_000_000_000;
 export const MAX_TRACKS = 64;
 export const MAX_RUNS = 512;
 export const MAX_EVENTS = 8192;
 
 export type RGB = readonly [number, number, number];
 export type Mode = 'exclusive' | 'add';
+
+/**
+ * Names under which a file's tick scale may be declared.  A tick scale is the
+ * number of score ticks in one common rehearsal unit: a score recorded at a
+ * faster sampling speed uses larger tick numbers for the same physical time.
+ * An undeclared scale is the historical integer score (one tick per unit).
+ */
+export const RATE_FIELDS = [
+  'rate', 'scale', 'timebase', 'sampleRate', 'samplingRate',
+  'ticksPerBeat', 'tickRate', 'tickScale', 'scaleFactor', 'resolution',
+  'speed', 'fps', 'hz',
+] as const;
+
+export type RateField = (typeof RATE_FIELDS)[number];
+
+export interface RateDeclaration {
+  rate?: number;
+  scale?: number;
+  timebase?: number;
+  sampleRate?: number;
+  samplingRate?: number;
+  ticksPerBeat?: number;
+  tickRate?: number;
+  tickScale?: number;
+  scaleFactor?: number;
+  resolution?: number;
+  speed?: number;
+  fps?: number;
+  hz?: number;
+}
 
 export interface Run {
   duration: number;
